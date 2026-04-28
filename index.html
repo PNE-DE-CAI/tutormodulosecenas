@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Material Horizonte · Volume Aquisição | Percurso Módulos e Cenas</title>
+    <title>Material Horizonte · Aquisição e Consolidação | LP e MT</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -101,6 +101,52 @@
             color: var(--vermelho);
         }
 
+        .tabs-container {
+            margin: 2rem 0 1rem 0;
+            border-bottom: 2px solid #e0e4e9;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: 0.2s;
+            color: #5b6e8c;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tab-btn.active {
+            background: var(--azul-escuro);
+            color: white;
+            box-shadow: 0 -2px 0 var(--vermelho);
+        }
+
+        .tab-btn:not(.active):hover {
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
         h2 {
             font-size: 1.8rem;
             font-weight: 600;
@@ -122,7 +168,7 @@
 
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
             gap: 1.8rem;
             margin: 1.8rem 0;
         }
@@ -179,6 +225,7 @@
             padding: 0.6rem 0;
             border-bottom: 1px solid #edf2f7;
             font-size: 0.9rem;
+            flex-wrap: wrap;
         }
 
         .scene-order {
@@ -193,7 +240,7 @@
         }
 
         .scene-name {
-            flex: 1;
+            flex: 2;
             font-weight: 500;
             color: #1e2a3a;
         }
@@ -219,21 +266,6 @@
         .callout-azul {
             background: var(--azul-claro);
             border-left-color: var(--azul-escuro);
-        }
-
-        .link-doc {
-            color: var(--vermelho);
-            font-weight: 600;
-            text-decoration: none;
-            border-bottom: 2px solid transparent;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .link-doc:hover {
-            border-bottom-color: var(--vermelho);
         }
 
         .module-count {
@@ -266,7 +298,9 @@
             .nav-section { top: 118px; gap: 0.8rem; }
             h2 { font-size: 1.5rem; }
             .scene-page { white-space: normal; font-size: 0.65rem; }
-            .scene-item { flex-wrap: wrap; }
+            .scene-item { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+            .tabs-container { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+            .tab-btn { border-radius: 30px; text-align: center; }
         }
     </style>
 </head>
@@ -278,101 +312,113 @@
             <img src="https://i.ibb.co/0p01LzxB/logo3de.jpg" alt="Secretaria da Educação Logo">
         </div>
         <div class="titulo-header">
-            <h1>Material Horizonte: Volume Aquisição</h1>
-            <p>Percurso estruturado por Módulos e Cenas · Língua Portuguesa & Matemática</p>
+            <h1>Material Horizonte: Percursos de Aprendizagem</h1>
+            <p>Volume Aquisição e Consolidação · Língua Portuguesa e Matemática</p>
         </div>
     </div>
 </header>
 
 <nav class="nav-section">
-    <a href="#percurso-guia"><i class="fas fa-map-signs"></i> Como associar</a>
-    <a href="#portugues"><i class="fas fa-book-open"></i> Língua Portuguesa</a>
-    <a href="#matematica"><i class="fas fa-calculator"></i> Matemática</a>
-    <a href="#estrutura"><i class="fas fa-layer-group"></i> Estrutura modular</a>
-    <a href="#recursos"><i class="fas fa-folder-open"></i> Recursos</a>
+    <a href="#guia-geral"><i class="fas fa-map-signs"></i> Como associar</a>
+    <a href="#estrutura-geral"><i class="fas fa-layer-group"></i> Estrutura modular</a>
+    <a href="#recursos-gerais"><i class="fas fa-folder-open"></i> Recursos</a>
 </nav>
 
 <main class="container">
-    <!-- SEÇÃO GUIA DE PERCURSO -->
-    <section id="percurso-guia">
+    <!-- GUIA COMUM -->
+    <section id="guia-geral">
         <div class="callout" style="background:#fff6e8; border-left-color:#e67e22;">
-            <h2 style="border-left:none; margin-top:0; padding-left:0; color:#b45309;">🧭 Como associar o percurso: Módulos e Cenas</h2>
-            <p style="font-size:1rem;"><strong>Regra fundamental:</strong> O percurso deve ser seguido na <strong>ordem crescente dos Módulos</strong> (Módulo 1 → Módulo 2 → Módulo 3 → Módulo 4) e, dentro de cada Módulo, respeitar a <strong>ordem sequencial das Cenas</strong> (Cena 1, Cena 2, ...). Cada cena é uma etapa de aquisição gradativa, construída para progressão consistente.</p>
+            <h2 style="border-left:none; margin-top:0; padding-left:0; color:#b45309;">🧭 Regra fundamental: como associar o percurso (Módulos e Cenas)</h2>
+            <p style="font-size:1rem;"><strong>Associação obrigatória:</strong> O percurso deve ser seguido na <strong>ordem crescente dos Módulos</strong> (Módulo 1 → Módulo 2 → Módulo 3 → Módulo 4) e, dentro de cada Módulo, respeitar a <strong>ordem sequencial das Cenas</strong> (Cena 1, Cena 2, ...). Cada cena representa uma etapa essencial para a aquisição ou consolidação de habilidades. Não pular cenas ou módulos garante a progressão adequada.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem;">
-                <span class="badge">📘 Módulo 1 → Cena 1</span>
-                <span class="badge">📌 Módulo 2 → Cenas 1..8</span>
-                <span class="badge">🔹 Módulo 3 → Cenas 1..4</span>
-                <span class="badge">🔸 Módulo 4 → Cenas 1..4</span>
-                <span class="badge badge-azul">📐 Matemática segue mesma lógica</span>
-            </div>
-            <div class="callout-azul" style="margin-top:1.2rem; background:#eef2ff;">
-                <i class="fas fa-route"></i> <strong>Trilha visual (Português):</strong> M1/C1 → M2/C1 → M2/C2 → M2/C3 → M2/C4 → M2/C5 → M2/C6 → M2/C7 → M2/C8 → M3/C1 → M3/C2 → M3/C3 → M3/C4 → M4/C1 → M4/C2 → M4/C3 → M4/C4.
-                <br><strong>Trilha Matemática:</strong> M1/C1 até M1/C6 → M2/C1 até M2/C6 → M3/C1..C4 → M4/C1..C4.
+                <span class="badge">📘 Aquisição (Língua Portuguesa + Matemática)</span>
+                <span class="badge">📐 Consolidação Matemática</span>
+                <span class="badge badge-azul">Consolidação Língua Portuguesa</span>
             </div>
         </div>
     </section>
 
-    <!-- LÍNGUA PORTUGUESA -->
-    <section id="portugues">
-        <h2><i class="fas fa-language" style="margin-right: 12px;"></i> Língua Portuguesa · Módulos e Cenas</h2>
-        <p>Aquisição gradual desde os sons da língua até a criação autônoma de histórias. Abaixo, cada módulo com suas cenas na ordem exata do documento.</p>
-        <div id="portuguese-modules-container" class="modules-grid">
-            <!-- será preenchido via JS com estrutura de cards -->
-        </div>
-    </section>
+    <!-- ABAS -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab-aquisicao">📖 Aquisição (Língua Portuguesa + Matemática)</button>
+        <button class="tab-btn" data-tab="tab-consolidacao-mat">📊 Consolidação · Matemática</button>
+        <button class="tab-btn" data-tab="tab-consolidacao-lp">📝 Consolidação · Língua Portuguesa</button>
+    </div>
 
-    <!-- MATEMÁTICA -->
-    <section id="matematica">
-        <h2><i class="fas fa-chalkboard" style="margin-right: 12px;"></i> Matemática · Módulos e Cenas</h2>
-        <p>Dos números e quantidades até gráficos e medição: cenas progressivas que constroem o raciocínio lógico e a análise de dados.</p>
-        <div id="matematica-modules-container" class="modules-grid">
-            <!-- preenchido dinamicamente -->
-        </div>
-    </section>
+    <!-- TAB 1: AQUISIÇÃO (LP + MAT) -->
+    <div id="tab-aquisicao" class="tab-content active-tab">
+        <h2><i class="fas fa-language" style="margin-right: 12px;"></i> Língua Portuguesa · Aquisição</h2>
+        <p>Progressão dos sons da língua até a produção textual autônoma, conforme arquivo <em>Material Horizonte_ Aquisição LP.jpeg</em>.</p>
+        <div id="portugues-aquisicao-container" class="card-grid"></div>
 
-    <!-- ESTRUTURA E REFERÊNCIAS -->
-    <section id="estrutura">
-        <h2>📚 Estrutura e alinhamento curricular</h2>
+        <h2 style="margin-top: 2rem;"><i class="fas fa-calculator" style="margin-right: 12px;"></i> Matemática · Aquisição</h2>
+        <p>Fundamentos numéricos, operações, geometria e medidas, conforme arquivo <em>Material Horizonte_ Aquisição MT.jpeg</em>.</p>
+        <div id="matematica-aquisicao-container" class="card-grid"></div>
+
+        <div class="callout-azul callout">
+            <i class="fas fa-sort-amount-down-alt"></i> <strong>Percurso Aquisição (ambas disciplinas):</strong> respeite a ordem M1 → M2 → M3 → M4 e a sequência de cenas em cada módulo. Português: M1/C1 → M2/C1..C8 → M3/C1..C4 → M4/C1..C4. Matemática: M1/C1..C6 → M2/C1..C6 → M3/C1..C4 → M4/C1..C4.
+        </div>
+    </div>
+
+    <!-- TAB 2: CONSOLIDAÇÃO MATEMÁTICA -->
+    <div id="tab-consolidacao-mat" class="tab-content">
+        <h2><i class="fas fa-chalkboard-user" style="margin-right: 12px;"></i> Matemática · Consolidação</h2>
+        <p>Consolidação de conceitos: dos códigos numéricos às equações, geometria, gráficos – conforme arquivo <em>MT Material Horizonte_ Consolidação.jpeg</em>.</p>
+        <div id="matematica-consolidacao-container" class="card-grid"></div>
+        <div class="callout-azul callout">
+            <i class="fas fa-chart-line"></i> <strong>Trilha Consolidação Matemática:</strong> Módulo 1 (Cenas 1 a 4) → Módulo 2 (Cenas 1 a 10) → Módulo 3 (Cenas 1 a 3) → Módulo 4 (Cenas 1 a 3). Ordem rigorosa.
+        </div>
+    </div>
+
+    <!-- TAB 3: CONSOLIDAÇÃO LÍNGUA PORTUGUESA -->
+    <div id="tab-consolidacao-lp" class="tab-content">
+        <h2><i class="fas fa-book-open" style="margin-right: 12px;"></i> Língua Portuguesa · Consolidação</h2>
+        <p>Consolidação em leitura, análise linguística, produção textual – conforme arquivo <em>LP Material Horizonte_ Consolidação.jpeg</em>.</p>
+        <div id="portugues-consolidacao-container" class="card-grid"></div>
+        <div class="callout-azul callout">
+            <i class="fas fa-tasks"></i> <strong>Percurso Consolidação LP:</strong> Módulo 1 (2 cenas) → Módulo 2 (4 cenas) → Módulo 3 (8 cenas) → Módulo 4 (6 cenas). A ordem linear é fundamental para a consolidação progressiva.
+        </div>
+    </div>
+
+    <!-- ESTRUTURA GERAL E RECURSOS -->
+    <section id="estrutura-geral">
+        <h2>📚 Organização dos volumes</h2>
         <div class="card-grid">
             <div class="card card-azul">
-                <i class="fas fa-layer-group" style="font-size: 2rem; color: var(--azul-escuro);"></i>
-                <h3>Progressão modular</h3>
-                <p>Os 4 módulos de cada componente seguem uma lógica de complexidade crescente, respeitando a aquisição de competências específicas. Cada cena contém objetivos claros, e a associação correta potencializa a aprendizagem.</p>
+                <i class="fas fa-book-open" style="font-size: 2rem; color: var(--azul-escuro);"></i>
+                <h3>Volume Aquisição</h3>
+                <p>Alfabetização e letramento em Língua Portuguesa + fundamentos matemáticos. Cenas curtas com apoio imagético evoluindo para autonomia.</p>
             </div>
             <div class="card card-vermelho">
-                <i class="fas fa-chalkboard-user" style="font-size: 2rem; color: var(--vermelho);"></i>
-                <h3>Uso em sala de aula</h3>
-                <p>O percurso deve ser executado linearmente, sem saltos entre módulos. A associação sequencial garante que o estudante construa bases sólidas antes de avançar para conteúdos mais elaborados.</p>
+                <i class="fas fa-rocket" style="font-size: 2rem; color: var(--vermelho);"></i>
+                <h3>Consolidação Matemática</h3>
+                <p>Operações, frações, equações, geometria, gráficos. 20 cenas no total.</p>
             </div>
             <div class="card card-azul">
-                <i class="fas fa-book" style="font-size: 2rem; color: var(--azul-escuro);"></i>
-                <h3>Páginas de referência</h3>
-                <p>Cada cena possui indicação de página (conforme documento original), facilitando a localização no material didático e o planejamento das aulas.</p>
+                <i class="fas fa-pen-fancy" style="font-size: 2rem; color: var(--azul-escuro);"></i>
+                <h3>Consolidação Língua Portuguesa</h3>
+                <p>Leitura, pontuação, concordância, narrativas e produção textual. 20 cenas no total.</p>
             </div>
-        </div>
-        <div class="callout-azul callout">
-            <strong><i class="fas fa-info-circle"></i> Associação obrigatória:</strong> A organização dos módulos e cenas segue a numeração exata do “Material Horizonte: Volume Aquisição”. O professor ou coordenador deve seguir a ordem natural (Módulo 1 → todas as cenas → Módulo 2, etc.) para garantir a espiral de aprendizagem.
         </div>
     </section>
 
-    <section id="recursos">
-        <h2>📎 Material de apoio e orientações</h2>
+    <section id="recursos-gerais">
+        <h2>📎 Orientações didáticas</h2>
         <div class="card-grid">
             <div class="card">
-                <i class="fas fa-download"></i>
-                <h3>Guias do professor</h3>
-                <p>Documentos complementares disponíveis na plataforma SEDUC, com estratégias para cada cena e sugestões de avaliação formativa.</p>
-                <a href="#" class="link-doc">Acessar repositório <i class="fas fa-arrow-right"></i></a>
+                <i class="fas fa-chart-simple"></i>
+                <h3>Avaliação contínua</h3>
+                <p>Acompanhe a evolução por cena. A estrutura modular permite identificar dificuldades específicas e intervir com precisão.</p>
             </div>
             <div class="card">
-                <i class="fas fa-chart-line"></i>
-                <h3>Relatórios de evolução</h3>
-                <p>Acompanhamento baseado na conclusão de cenas e módulos, com indicadores de proficiência por etapa.</p>
+                <i class="fas fa-users-between"></i>
+                <h3>Trabalho colaborativo</h3>
+                <p>Duplas produtivas, estações de aprendizagem e tutoria entre pares podem ser organizadas dentro de cada módulo.</p>
             </div>
             <div class="card">
-                <i class="fas fa-users"></i>
+                <i class="fas fa-chalkboard"></i>
                 <h3>Formação continuada</h3>
-                <p>Trilhas de formação alinhadas ao percurso do Material Horizonte para docentes da rede.</p>
+                <p>As equipes escolares podem usar os percursos como base para ATPCs e planejamento coletivo.</p>
             </div>
         </div>
     </section>
@@ -380,23 +426,24 @@
 
 <footer>
     <div class="container">
-        <p>Material Horizonte: Volume Aquisição – Estrutura oficial de Módulos e Cenas</p>
-        <p>Secretaria da Educação do Estado de São Paulo · Unidade Regional de Ensino</p>
-        <p style="margin-top: 1rem; font-size: 0.85rem;"></p>
+        <p>Material Horizonte: Aquisição e Consolidação – Estrutura oficial de Módulos e Cenas</p>
+        <p>Secretaria da Educação do Estado de São Paulo</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">URE-CAIEIRAS</p>
     </div>
 </footer>
 
 <script>
-    // Dados fieis ao documento original (Material Horizonte: Volume Aquisição)
-    const portugueseData = {
+    // -------------------------------------------------------------
+    // 1. AQUISIÇÃO: Língua Portuguesa (conforme JPEG)
+    const portuguesAquisição = {
         modules: [
             { number: 1, scenes: [{ name: "CENA 1: SONS DA LÍNGUA PORTUGUESA", page: 14 }] },
             { number: 2, scenes: [
                 { name: "CENA 1: SÍMBOLOS E O ALFABETO", page: 26 },
                 { name: "CENA 2: ASSOCIAÇÃO DOS SONS ÀS LETRAS", page: 37 },
-                { name: "CENA 3: SILABAS - COMPOSIÇÃO E DECOMPOSIÇÃO DE PALAVRAS", page: 52 },
+                { name: "CENA 3: SÍLABAS - COMPOSIÇÃO E DECOMPOSIÇÃO DE PALAVRAS", page: 52 },
                 { name: "CENA 4: FORMAR NOVAS PALAVRAS", page: 63 },
-                { name: "CENA 5: EXPLORANDO MAIS SILABAS", page: 75 },
+                { name: "CENA 5: EXPLORANDO MAIS SÍLABAS", page: 75 },
                 { name: "CENA 6: COMPOSIÇÃO DE FRASES A PARTIR DE PALAVRAS", page: 84 },
                 { name: "CENA 7: A PONTUAÇÃO DAS FRASES", page: 92 },
                 { name: "CENA 8: LOCALIZAR PALAVRAS EM TEXTOS", page: 102 }
@@ -409,14 +456,15 @@
             ] },
             { number: 4, scenes: [
                 { name: "CENA 1: ORGANIZAR PARTES DE TEXTOS EM SEQUÊNCIA LÓGICO-TEMPORAL", page: 144 },
-                { name: "CENA 2: DITADO, REESTRITA DE TEXTOS OUVIDOS E LIDOS", page: 154 },
+                { name: "CENA 2: DITADO, REESCRITA DE TEXTOS OUVIDOS E LIDOS", page: 154 },
                 { name: "CENA 3: COMPLETAR HISTÓRIAS COM AUTONOMIA - TEXTOS CURTOS", page: 164 },
                 { name: "CENA 4: CRIAR HISTÓRIAS COM AUTONOMIA - TEXTOS CURTOS", page: 176 }
             ] }
         ]
     };
 
-    const matematicaData = {
+    // 2. AQUISIÇÃO: Matemática (conforme JPEG)
+    const matematicaAquisição = {
         modules: [
             { number: 1, scenes: [
                 { name: "CENA 1: COMEÇAR DO ZERO: APRENDENDO A RECONHECER OS NÚMEROS", page: 14 },
@@ -441,7 +489,7 @@
                 { name: "CENA 4: MOVIMENTOS CALCULADOS: O CAMINHO EXATO ATÉ A PORTA SECRETA", page: 166 }
             ] },
             { number: 4, scenes: [
-                { name: "CENA 1: ESTAÇÃO DE SOBREVIVÊNCIA: MEDINDO PARA MONTAR E MANTER", page: 178 },
+                { name: "CENA 1: ESTACÃO DE SOBREVIVÊNCIA: MEDINDO PARA MONTAR E MANTER", page: 178 },
                 { name: "CENA 2: TEMPO E VALOR: APRENDENDO COMO PASSADO PARA PREVER O FUTURO", page: 187 },
                 { name: "CENA 3: SEM MEDIDA, SEM CONTROLE: POR QUE PADRONIZAR IMPORTA?", page: 197 },
                 { name: "CENA 4: LEITURA DO CLIMA: GRÁFICOS QUE REVELAM O FUTURO", page: 207 }
@@ -449,17 +497,85 @@
         ]
     };
 
-    function renderModules(containerId, data, subjectType) {
+    // 3. CONSOLIDAÇÃO MATEMÁTICA (conforme JPEG)
+    const consolidacaoMatematica = {
+        modules: [
+            { number: 1, scenes: [
+                { name: "CENA 1: CÓDIGOS ESQUECIDOS: LENDO NÚMEROS PARA DECIFRAR IDENTIDADES", page: 14 },
+                { name: "CENA 2: VALOR OCULTO: ENTENDENDO A POSIÇÃO DOS NÚMEROS", page: 24 },
+                { name: "CENA 3: SUBIR OU RECUAR: RASTREANDO O MOVIMENTO PELOS NÚMEROS", page: 34 },
+                { name: "CENA 4: ORDEM DE SAÍDA: COMPARANDO NÚMEROS PARA ENTENDER O DESTINO", page: 44 }
+            ] },
+            { number: 2, scenes: [
+                { name: "CENA 1: CÓDIGOS SOMADOS: RECONSTRUINDO DADOS COM ADIÇÕES", page: 56 },
+                { name: "CENA 2: INFORMAÇÃO PERDIDA: SUBTRAINDO PARA COMPLETAR OS REGISTROS", page: 66 },
+                { name: "CENA 3: MULTIPLICAÇÕES CRÍTICAS: ENERGIA E MOVIMENTO EM NÚMEROS", page: 76 },
+                { name: "CENA 4: PRODUÇÃO EM MASSA: CÁLCULOS PARA SUSTENTAR A HUMANIDADE", page: 85 },
+                { name: "CENA 5: DIVIDINDO PARA SOBREVIVER: PARTILHAS EM TEMPOS DE ESCASSEZ", page: 95 },
+                { name: "CENA 6: DISTRIBUIÇÃO EM RISCO: CONFERINDO DIVISÕES COM PRECISÃO", page: 105 },
+                { name: "CENA 7: SEQUÊNCIAS DE SEGURANÇA: PADRÕES NUMÉRICOS DO SISTEMA", page: 115 },
+                { name: "CENA 8: FRACÕES VITAIS: DECIFRANDO O CONSUMO NOS RELATÓRIOS", page: 125 },
+                { name: "CENA 9: PORCENTAGENS DA ESPERANÇA: CÁLCULO DE SOBREVIVÊNCIA", page: 135 },
+                { name: "CENA 10: EQUAÇÕES FINAIS: VALIDANDO OS REGISTROS DO SISTEMA", page: 145 }
+            ] },
+            { number: 3, scenes: [
+                { name: "CENA 1: A GEOMETRIA DO SEGREDO: DECIFRANDO AS FORMAS", page: 156 },
+                { name: "CENA 2: ESPELHOS DO ENIGMA: SIMETRIAS QUE REVELAM CÓDIGOS", page: 166 },
+                { name: "CENA 3: MAPAS: NAVEGANDO POR REPRESENTAÇÕES DO ESPAÇO", page: 176 }
+            ] },
+            { number: 4, scenes: [
+                { name: "CENA 1: CORRIDA CONTRA O TEMPO: MEDINDO PARA RECONSTRUIR", page: 188 },
+                { name: "CENA 2: O PASSADO NOS GRÁFICOS: LENDO OS ALERTAS ESQUECIDOS", page: 198 },
+                { name: "CENA 3: PLANO PARA O FUTURO: GRÁFICOS E TABELAS QUE PODEM SALVAR O MUNDO", page: 208 }
+            ] }
+        ]
+    };
+
+    // 4. CONSOLIDAÇÃO LÍNGUA PORTUGUESA (conforme JPEG)
+    const consolidacaoLP = {
+        modules: [
+            { number: 1, scenes: [
+                { name: "CENA 1: SONS DA LÍNGUA PORTUGUESA", page: 14 },
+                { name: "CENA 2: HISTÓRIAS FALADAS", page: 23 }
+            ] },
+            { number: 2, scenes: [
+                { name: "CENA 1: CRIANDO NOVAS PALAVRAS", page: 34 },
+                { name: "CENA 2: DISCRIMINAÇÃO E RECONHECIMENTO AUDITIVO", page: 44 },
+                { name: "CENA 3: NOVOS SONS E ESCRITA", page: 56 },
+                { name: "CENA 4: OS TIPOS DE SÍLABAS", page: 65 }  // com negrito no original, mas mantemos nome simples
+            ] },
+            { number: 3, scenes: [
+                { name: "CENA 1: OS EFEITOS DA PONTUAÇÃO", page: 76 },
+                { name: "CENA 2: OS ELEMENTOS DA NARRATIVA", page: 86 },
+                { name: "CENA 3: LOCALIZAÇÃO DE INFORMAÇÕES EXPLÍCITAS EM TEXTOS", page: 94 },
+                { name: "CENA 4: A RELAÇÃO DO TEXTO COM ELEMENTOS VISUAIS", page: 101 },
+                { name: "CENA 5: IDEIA CENTRAL DO TEXTO", page: 109 },
+                { name: "CENA 6: AS PESSOAS E OS TEMPOS DO TEXTO", page: 116 },
+                { name: "CENA 7: A CONCORDÂNCIA E A COERÊNCIA NA COMPREENSÃO DOS TEXTOS", page: 124 },
+                { name: "CENA 8: OS ELEMENTOS DA NARRATIVA", page: 131 }
+            ] },
+            { number: 4, scenes: [
+                { name: "CENA 1: A CONCORDÂNCIA NA ESCRITA", page: 142 },
+                { name: "CENA 2: PONTUAÇÃO E PRODUÇÃO DE TEXTOS", page: 154 },
+                { name: "CENA 3: INSTRUÇÕES E COMANDOS", page: 163 },
+                { name: "CENA 4: TEXTOS DO COTIDIANO", page: 172 },
+                { name: "CENA 5: FATOS E ACONTECIMENTOS", page: 183 },
+                { name: "CENA 6: CRIAÇÃO DE NARRATIVAS", page: 193 }
+            ] }
+        ]
+    };
+
+    // Função genérica para renderizar módulos
+    function renderModules(containerId, data) {
         const container = document.getElementById(containerId);
         if (!container) return;
         container.innerHTML = '';
-        container.className = 'card-grid'; // utiliza grid de cards igual identidade visual
         
         data.modules.forEach(mod => {
+            const cardType = (mod.number % 2 === 1) ? 'card-vermelho' : 'card-azul';
             const card = document.createElement('div');
-            card.className = `card ${subjectType === 'port' ? 'card-vermelho' : 'card-azul'}`;
+            card.className = `card ${cardType}`;
             
-            // cabeçalho do módulo
             const headerDiv = document.createElement('div');
             headerDiv.style.display = 'flex';
             headerDiv.style.justifyContent = 'space-between';
@@ -468,16 +584,14 @@
             headerDiv.style.marginBottom = '0.75rem';
             headerDiv.innerHTML = `
                 <h3 style="margin:0; display: inline-flex; gap: 8px;">
-                    <span class="badge ${subjectType === 'port' ? '' : 'badge-azul'}">MÓDULO ${mod.number}</span>
+                    <span class="badge ${mod.number % 2 === 1 ? '' : 'badge-azul'}">MÓDULO ${mod.number}</span>
                     <span class="module-count">${mod.scenes.length} cena${mod.scenes.length !== 1 ? 's' : ''}</span>
                 </h3>
-                <span style="font-size:0.7rem; color:#5b6e8c;"><i class="fas fa-bookmark"></i> páginas oficiais</span>
+                <span style="font-size:0.7rem; color:#5b6e8c;"><i class="fas fa-bookmark"></i> página(s)</span>
             `;
             
-            // lista de cenas
             const sceneList = document.createElement('ul');
             sceneList.className = 'scene-list';
-            
             mod.scenes.forEach((scene, idx) => {
                 const li = document.createElement('li');
                 li.className = 'scene-item';
@@ -495,32 +609,39 @@
                 li.appendChild(pageSpan);
                 sceneList.appendChild(li);
             });
-            
             card.appendChild(headerDiv);
             card.appendChild(sceneList);
             container.appendChild(card);
         });
-        
-        // adiciona observação complementar sobre a ordem
-        const noteDiv = document.createElement('div');
-        noteDiv.className = 'callout-azul callout';
-        noteDiv.style.marginTop = '1rem';
-        noteDiv.style.fontSize = '0.85rem';
-        if (subjectType === 'port') {
-            noteDiv.innerHTML = '<i class="fas fa-sort-amount-down-alt"></i> <strong>Percurso Português:</strong> Siga rigorosamente Módulo 1 (Cena 1) → Módulo 2 (Cenas 1 a 8) → Módulo 3 (Cenas 1 a 4) → Módulo 4 (Cenas 1 a 4). A associação sequencial garante evolução da consciência fonológica à produção textual autônoma.';
-        } else {
-            noteDiv.innerHTML = '<i class="fas fa-chart-simple"></i> <strong>Percurso Matemática:</strong> Avance na ordem crescente: M1/C1→C6, M2/C1→C6, M3/C1→C4, M4/C1→C4. Cada cena fundamenta a próxima, respeitando a progressão dos conceitos numéricos, operações e pensamento algébrico.';
-        }
-        container.parentElement.insertAdjacentElement('beforeend', noteDiv);
+    }
+
+    // Executa renderização
+    renderModules('portugues-aquisicao-container', portuguesAquisição);
+    renderModules('matematica-aquisicao-container', matematicaAquisição);
+    renderModules('matematica-consolidacao-container', consolidacaoMatematica);
+    renderModules('portugues-consolidacao-container', consolidacaoLP);
+
+    // Lógica das abas
+    const btns = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    
+    function activateTab(tabId) {
+        contents.forEach(content => content.classList.remove('active-tab'));
+        btns.forEach(btn => btn.classList.remove('active'));
+        const targetContent = document.getElementById(tabId);
+        if (targetContent) targetContent.classList.add('active-tab');
+        const activeBtn = Array.from(btns).find(btn => btn.getAttribute('data-tab') === tabId);
+        if (activeBtn) activeBtn.classList.add('active');
     }
     
-    renderModules('portuguese-modules-container', portugueseData, 'port');
-    renderModules('matematica-modules-container', matematicaData, 'math');
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            activateTab(tabId);
+        });
+    });
     
-    // ajuste extra para evitar duplicação de elementos devido à inserção de notas (garante que nota apareça uma vez por seção)
-    // note: a nota é inserida após o container, mas pode aparecer abaixo de cada seção corretamente.
-    // adicional: melhorar consistência da nota duplicada - já ok.
+    activateTab('tab-aquisicao');
 </script>
-
 </body>
 </html>
